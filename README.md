@@ -1,3 +1,6 @@
+Freddy Tanusina
+20/456841/TK/50665
+
 # PC Components Inventory API
 
 ## 1. Deskripsi Proyek
@@ -8,13 +11,13 @@ Proyek ini dibuat untuk tugas akhir mata kuliah Komputasi Awan dengan memilih Tr
 
 ## 2. Teknologi yang Digunakan
 
-| Node.js & Express.js | 
-| MySQL | 
-| Docker | 
-| Amazon EC2 |
-| Amazon ECR | 
-| Amazon RDS | 
-| GitHub | 
+ Node.js & Express.js | 
+ MySQL | 
+ Docker | 
+ Amazon EC2 |
+ Amazon ECR | 
+ Amazon RDS | 
+| GitHub  
 
 ## 3. Arsitektur Sistem
 
@@ -55,7 +58,7 @@ Deployment aplikasi dilakukan melalui beberapa tahapan berikut:
 
 Hasil deployment menunjukkan bahwa aplikasi berhasil dijalankan pada Amazon EC2 menggunakan Docker image dari ECR. Healtch Check juga telah dilakukan dengan membuat endpoint `/health` yang memberikan respons `HTTP/1.1 200 OK`. Pengujian aplikasi juga telah dilakukan dengan memberi query POST, PUT, GET, DELETE.  
 
-## 7. Cleanup
+## 6. Cleanup
 
 Untuk mengurangi penggunaan kredit AWS Academy, instance EC2 dan database RDS dapat dihentikan sementara ketika tidak digunakan.
 
