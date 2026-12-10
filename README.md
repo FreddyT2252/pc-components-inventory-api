@@ -1,32 +1,62 @@
-# pc-components-inventory-api
-A simple PC components inventory REST API using Node.js, Docker, and AWS.
+# PC Components Inventory API
 
-## Project Overview
-PC Components Inventory API is a simple REST API
-for managing computer component inventory.
+## 1. Deskripsi Proyek
 
-## Technology Stack
-- Node.js and Express.js
-- Docker
-- Amazon EC2
-- Amazon ECR
-- PostgreSQL (planned database)
+PC Components Inventory API merupakan aplikasi REST API sederhana untuk mengelola inventaris sederhana untuk komponen pc, seperti nama produk, code sku, stok yang tersedia, dan harga jual.
 
-## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /products | Create product |
-| GET | /products | Get all products |
-| PUT | /products/:id | Update product |
-| DELETE | /products/:id | Delete product |
+Proyek ini dibuat untuk tugas akhir mata kuliah Komputasi Awan dengan memilih Track B (Docker + Amazon ECR).
 
-Note: Only GET /products is implemented in the starter code.
+## 2. Teknologi yang Digunakan
 
-## Deployment Plan
-1. Prepare an EC2 instance.
-2. Install Docker on EC2.
-3. Clone the GitHub repository.
-4. Build the Docker image.
-5. Push the image to Amazon ECR.
-6. Run the Docker container on EC2.
-7. Test API connectivity.
+| Node.js & Express.js | 
+| MySQL | 
+| Docker | 
+| Amazon EC2 |
+| Amazon ECR | 
+| Amazon RDS | 
+| GitHub | 
+
+## 3. Arsitektur Sistem
+
+![Diagram Arsitektur Sistem](architecture.png)
+
+## 4. API Endpoints
+
+| Method | Endpoint | Keterangan |
+|---|---|---|
+| GET | `/health` | Mengecek koneksi aplikasi dan database |
+| GET | `/products` | Menampilkan semua produk |
+| GET | `/products/:id` | Menampilkan produk berdasarkan ID |
+| POST | `/products` | Menambahkan produk baru |
+| PUT | `/products/:id` | Mengubah data produk |
+| DELETE | `/products/:id` | Menghapus produk |
+
+Contoh data produk yang digunakan:
+
+```json
+{
+  "sku": "INTEL001",
+  "name": "Intel Core i5-14400F",
+  "stock": 10,
+  "price": 3799000
+}
+```
+
+## 5. Deployment
+
+Deployment aplikasi dilakukan melalui beberapa tahapan berikut:
+
+1. Menyiapkan aplikasi Node.js dan database MySQL pada Amazon RDS.
+2. Membuat Docker image menggunakan Dockerfile.
+3. Melakukan push Docker image ke repository Amazon ECR.
+4. Melakukan pull Docker image dari ECR pada EC2.
+5. Menjalankan aplikasi menggunakan Docker container dengan port `8080:8080`.
+6. Menguji API untuk memastikan aplikasi dapat berjalan dan terhubung dengan database.
+
+Hasil deployment menunjukkan bahwa aplikasi berhasil dijalankan pada Amazon EC2 menggunakan Docker image dari ECR. Healtch Check juga telah dilakukan dengan membuat endpoint `/health` yang memberikan respons `HTTP/1.1 200 OK`. Pengujian aplikasi juga telah dilakukan dengan memberi query POST, PUT, GET, DELETE.  
+
+## 7. Cleanup
+
+Untuk mengurangi penggunaan kredit AWS Academy, instance EC2 dan database RDS dapat dihentikan sementara ketika tidak digunakan.
+
+Setelah proyek selesai, resource AWS yang sudah tidak diperlukan dapat dihapus melalui AWS Console.
